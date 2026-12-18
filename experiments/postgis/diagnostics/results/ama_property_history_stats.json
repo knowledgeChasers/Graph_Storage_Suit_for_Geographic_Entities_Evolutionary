@@ -1,0 +1,353 @@
+{
+  "generated_at": "2026-06-09T21:56:06",
+  "facts_file": "case_study/cadastral/data/final_manhattan_facts_with_adjacency_2020.csv",
+  "scope": "AMA serialized history-array/property-bloat statistics",
+  "cadastral_enhanced": {
+    "n_entities": 44133,
+    "attribute_fact_count": 1299191,
+    "relationship_fact_count": 154614,
+    "relationship_type_counts": {
+      "ADJACENT_TO": 153858,
+      "MERGED_INTO": 90,
+      "REID_AS": 639,
+      "SPLIT_INTO": 27
+    },
+    "total_history_json_bytes": 59964781,
+    "total_history_json_mb": 57.18687152862549,
+    "history_items_per_entity": {
+      "count": 44133,
+      "min": 15.0,
+      "p50": 29.0,
+      "p95": 37.0,
+      "p99": 45.0,
+      "max": 80.0,
+      "mean": 29.438084879795163
+    },
+    "history_json_bytes_per_entity": {
+      "count": 44133,
+      "min": 630.0,
+      "p50": 1328.0,
+      "p95": 1699.0,
+      "p99": 2060.6800000000003,
+      "max": 3608.0,
+      "mean": 1358.7288650216392
+    },
+    "history_items_per_entity_attribute": {
+      "count": 793971,
+      "min": 1.0,
+      "p50": 1.0,
+      "p95": 8.0,
+      "p99": 10.0,
+      "max": 10.0,
+      "mean": 1.636320470143116
+    },
+    "history_json_bytes_per_entity_attribute": {
+      "count": 793971,
+      "min": 42.0,
+      "p50": 44.0,
+      "p95": 376.0,
+      "p99": 480.0,
+      "max": 603.0,
+      "mean": 75.52515268189896
+    },
+    "relation_outdegree_facts_per_entity": {
+      "count": 42672,
+      "min": 1.0,
+      "p50": 4.0,
+      "p95": 6.0,
+      "p99": 8.0,
+      "max": 44.0,
+      "mean": 3.623312710911136
+    },
+    "top_entity_attribute_by_items": [
+      {
+        "entity": "1000287501",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 488
+      },
+      {
+        "entity": "1000110012",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 480
+      },
+      {
+        "entity": "1000167513",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 490
+      },
+      {
+        "entity": "1000100033",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 490
+      },
+      {
+        "entity": "1000090029",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 490
+      },
+      {
+        "entity": "1000110010",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 472
+      },
+      {
+        "entity": "1000290086",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 480
+      },
+      {
+        "entity": "1000370008",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 490
+      },
+      {
+        "entity": "1000290026",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 474
+      },
+      {
+        "entity": "1000100032",
+        "attribute": "AssessTot",
+        "history_items": 10,
+        "json_bytes": 474
+      }
+    ],
+    "top_entity_attribute_by_json_bytes": [
+      {
+        "entity": "1008260046",
+        "attribute": "OwnerName",
+        "history_items": 10,
+        "json_bytes": 603
+      },
+      {
+        "entity": "1008560009",
+        "attribute": "OwnerName",
+        "history_items": 10,
+        "json_bytes": 581
+      },
+      {
+        "entity": "1016750045",
+        "attribute": "OwnerName",
+        "history_items": 9,
+        "json_bytes": 556
+      },
+      {
+        "entity": "1012710059",
+        "attribute": "OwnerName",
+        "history_items": 9,
+        "json_bytes": 547
+      },
+      {
+        "entity": "1008380076",
+        "attribute": "OwnerName",
+        "history_items": 9,
+        "json_bytes": 543
+      },
+      {
+        "entity": "1019030004",
+        "attribute": "OwnerName",
+        "history_items": 9,
+        "json_bytes": 542
+      },
+      {
+        "entity": "1010170057",
+        "attribute": "OwnerName",
+        "history_items": 9,
+        "json_bytes": 537
+      },
+      {
+        "entity": "1010090037",
+        "attribute": "OwnerName",
+        "history_items": 9,
+        "json_bytes": 536
+      },
+      {
+        "entity": "1005750129",
+        "attribute": "OwnerName",
+        "history_items": 8,
+        "json_bytes": 515
+      },
+      {
+        "entity": "1013890012",
+        "attribute": "OwnerName",
+        "history_items": 8,
+        "json_bytes": 508
+      }
+    ],
+    "top_attributes_by_items": [
+      {
+        "attribute": "AssessTot",
+        "history_items": 400881,
+        "json_bytes": 19009255
+      },
+      {
+        "attribute": "OwnerName",
+        "history_items": 102707,
+        "json_bytes": 6256643
+      },
+      {
+        "attribute": "YearBuilt",
+        "history_items": 57367,
+        "json_bytes": 2569349
+      },
+      {
+        "attribute": "BldgClass",
+        "history_items": 55533,
+        "json_bytes": 2387919
+      },
+      {
+        "attribute": "ResArea",
+        "history_items": 54758,
+        "json_bytes": 2442021
+      },
+      {
+        "attribute": "BldgArea",
+        "history_items": 54522,
+        "json_bytes": 2471488
+      },
+      {
+        "attribute": "ComArea",
+        "history_items": 52886,
+        "json_bytes": 2321810
+      },
+      {
+        "attribute": "LandUse",
+        "history_items": 50512,
+        "json_bytes": 2124687
+      },
+      {
+        "attribute": "RetailArea",
+        "history_items": 50106,
+        "json_bytes": 2168824
+      },
+      {
+        "attribute": "OfficeArea",
+        "history_items": 48789,
+        "json_bytes": 2081557
+      },
+      {
+        "attribute": "NumFloors",
+        "history_items": 48376,
+        "json_bytes": 2039162
+      },
+      {
+        "attribute": "BldgDepth",
+        "history_items": 47742,
+        "json_bytes": 2061923
+      },
+      {
+        "attribute": "BldgFront",
+        "history_items": 47506,
+        "json_bytes": 2057856
+      },
+      {
+        "attribute": "LotArea",
+        "history_items": 46397,
+        "json_bytes": 2093200
+      },
+      {
+        "attribute": "LotFront",
+        "history_items": 46078,
+        "json_bytes": 2045912
+      },
+      {
+        "attribute": "LotDepth",
+        "history_items": 45637,
+        "json_bytes": 2070917
+      },
+      {
+        "attribute": "GarageArea",
+        "history_items": 44937,
+        "json_bytes": 1893992
+      },
+      {
+        "attribute": "FactryArea",
+        "history_items": 44457,
+        "json_bytes": 1868266
+      }
+    ]
+  },
+  "synthetic_g2_storage_trend": [
+    {
+      "config": "G2_Vol_Attr_5pct",
+      "v_attribute": 0.05,
+      "n_entities": 100000,
+      "n_dynamic_props": 5,
+      "n_facts": 1732537,
+      "store_mb_A": 121.21127223968506,
+      "store_mb_B": 499.25852489471436,
+      "store_mb_C": 455.07849884033203,
+      "B_over_A_store_ratio": 4.118911679331876,
+      "A_store_bytes_per_fact": 73.36018278397518
+    },
+    {
+      "config": "G2_Vol_Attr_20pct",
+      "v_attribute": 0.2,
+      "n_entities": 100000,
+      "n_dynamic_props": 5,
+      "n_facts": 4056175,
+      "store_mb_A": 243.30503368377686,
+      "store_mb_B": 1197.7121677398682,
+      "store_mb_C": 1137.2117137908936,
+      "B_over_A_store_ratio": 4.922677305955506,
+      "A_store_bytes_per_fact": 62.89763607339427
+    },
+    {
+      "config": "G2_Vol_Attr_40pct",
+      "v_attribute": 0.4,
+      "n_entities": 100000,
+      "n_dynamic_props": 5,
+      "n_facts": 7156979,
+      "store_mb_A": 412.2347230911255,
+      "store_mb_B": 1587.2721309661865,
+      "store_mb_C": 2061.6842555999756,
+      "B_over_A_store_ratio": 3.850408619303319,
+      "A_store_bytes_per_fact": 60.39691285946207
+    },
+    {
+      "config": "G2_Vol_Attr_60pct",
+      "v_attribute": 0.6,
+      "n_entities": 100000,
+      "n_dynamic_props": 5,
+      "n_facts": 10257996,
+      "store_mb_A": 497.57551670074463,
+      "store_mb_B": 1710.7572317123413,
+      "store_mb_C": 2980.842221260071,
+      "B_over_A_store_ratio": 3.438186113046308,
+      "A_store_bytes_per_fact": 50.86234631013699
+    },
+    {
+      "config": "G2_Vol_Attr_80pct",
+      "v_attribute": 0.8,
+      "n_entities": 100000,
+      "n_dynamic_props": 5,
+      "n_facts": 13356756,
+      "store_mb_A": 782.8816862106323,
+      "store_mb_B": 1708.980655670166,
+      "store_mb_C": 3900.3724851608276,
+      "B_over_A_store_ratio": 2.1829360499440384,
+      "A_store_bytes_per_fact": 61.4603536217926
+    },
+    {
+      "config": "G2_Vol_Attr_95pct",
+      "v_attribute": 0.95,
+      "n_entities": 100000,
+      "n_dynamic_props": 5,
+      "n_facts": 15680454,
+      "store_mb_A": 967.1869068145752,
+      "store_mb_B": 1707.5612926483154,
+      "store_mb_C": 4571.2941608428955,
+      "B_over_A_store_ratio": 1.7654925646917194,
+      "A_store_bytes_per_fact": 64.67727133410806
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+neo4j>=5.26,<6
+numpy>=1.26,<3
+pandas>=2.2,<3
+matplotlib>=3.8,<4
+networkx>=3.2,<4
+geopandas>=1.0,<2
+shapely>=2.0,<3
+pyogrio>=0.9,<1
+Pillow>=10,<13

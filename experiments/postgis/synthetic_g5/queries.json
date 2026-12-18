@@ -1,0 +1,30 @@
+{
+  "G5_Q1_AdjacencyAttributeFilter": {
+    "description": "Synthetic spatial topology query: current adjacent entities satisfying population and land-use constraints.",
+    "cypher": {
+      "A": "MATCH (c:City {id: $entityId})-[r:ADJACENT_TO]->(n:City)\nWHERE r.start <= $time AND (r.end IS NULL OR r.end >= $time)\nUNWIND COALESCE(n['population_history'], []) AS popChunk\nWITH n, apoc.convert.fromJsonMap(popChunk) AS popHist\nWHERE popHist.start <= $time AND (popHist.end IS NULL OR popHist.end >= $time)\n  AND toFloat(popHist.value) >= $minPopulation\nUNWIND COALESCE(n['landuse_history'], []) AS luChunk\nWITH n, popHist, apoc.convert.fromJsonMap(luChunk) AS luHist\nWHERE luHist.start <= $time AND (luHist.end IS NULL OR luHist.end >= $time)\n  AND luHist.value = $landuse\nRETURN n.id AS neighbor_id, popHist.value AS population, luHist.value AS landuse\nORDER BY toFloat(popHist.value) DESC\nLIMIT 100",
+      "B": "MATCH (s:City_State {id: $entityId})\nWHERE s.start <= $time AND (s.end IS NULL OR s.end >= $time)\nWITH s ORDER BY s.start DESC LIMIT 1\nMATCH (s)-[r:ADJACENT_TO]->(n:City_State)\nWHERE n.start <= $time AND (n.end IS NULL OR n.end >= $time)\n  AND toFloat(n.population) >= $minPopulation\n  AND n.landuse = $landuse\nRETURN n.id AS neighbor_id, n.population AS population, n.landuse AS landuse\nORDER BY toFloat(n.population) DESC\nLIMIT 100",
+      "C": "MATCH (c:City {id: $entityId})-[:HAS_PROCESS {attr:'ADJACENT_TO'}]->(adjHead:ProcessNode)\nMATCH (adjHead)-[:NEXT_STATE*0..]->(adjNode:ProcessNode)\nWHERE adjNode.start <= $time AND (adjNode.end IS NULL OR adjNode.end >= $time)\nMATCH (adjNode)-[:ADJACENT_TO]->(n:City)\nWITH DISTINCT n, $time AS timeVal\nMATCH (n)-[:HAS_PROCESS {attr:'population'}]->(popHead:ProcessNode)\nCALL (popHead, timeVal) {\n  WITH popHead, timeVal\n  MATCH (popHead)-[:NEXT_STATE*0..]->(popNode:ProcessNode)\n  WHERE popNode.start <= timeVal AND (popNode.end IS NULL OR popNode.end >= timeVal)\n  RETURN popNode ORDER BY popNode.start DESC LIMIT 1\n}\nWITH n, popNode, timeVal\nWHERE popNode IS NOT NULL AND toFloat(popNode.value) >= $minPopulation\nMATCH (n)-[:HAS_PROCESS {attr:'landuse'}]->(luHead:ProcessNode)\nCALL (luHead, timeVal) {\n  WITH luHead, timeVal\n  MATCH (luHead)-[:NEXT_STATE*0..]->(luNode:ProcessNode)\n  WHERE luNode.start <= timeVal AND (luNode.end IS NULL OR luNode.end >= timeVal)\n  RETURN luNode ORDER BY luNode.start DESC LIMIT 1\n}\nWITH n, popNode, luNode\nWHERE luNode IS NOT NULL AND luNode.value = $landuse\nRETURN n.id AS neighbor_id, popNode.value AS population, luNode.value AS landuse\nORDER BY toFloat(popNode.value) DESC\nLIMIT 100"
+    },
+    "params": {
+      "entityId": "AUTO_G5_TARGET",
+      "time": 20200101,
+      "minPopulation": 0,
+      "landuse": "AUTO_G5_LANDUSE"
+    }
+  },
+  "G5_Q2_AdjacentHistory": {
+    "description": "Synthetic spatial-history query: retrieve population histories of entities adjacent to the target at the 2020 snapshot.",
+    "cypher": {
+      "A": "MATCH (c:City {id: $entityId})-[r:ADJACENT_TO]->(n:City)\nWHERE r.start <= $neighborTime AND (r.end IS NULL OR r.end >= $neighborTime)\nWITH DISTINCT n\nUNWIND COALESCE(n['population_history'], []) AS popChunk\nWITH n, apoc.convert.fromJsonMap(popChunk) AS popHist\nWHERE popHist.start >= $startTime AND popHist.start <= $endTime\nRETURN n.id AS neighbor_id, popHist.value AS population, popHist.start AS start_time, popHist.end AS end_time\nORDER BY neighbor_id, start_time\nLIMIT 500",
+      "B": "MATCH (s:City_State {id: $entityId})\nWHERE s.start <= $neighborTime AND (s.end IS NULL OR s.end >= $neighborTime)\nWITH s ORDER BY s.start DESC LIMIT 1\nMATCH (s)-[:ADJACENT_TO]->(n2020:City_State)\nWITH DISTINCT n2020.id AS neighbor_id\nMATCH (hist:City_State {id: neighbor_id})\nWHERE hist.start >= $startTime AND hist.start <= $endTime\n  AND hist.population IS NOT NULL\nRETURN neighbor_id, hist.population AS population, hist.start AS start_time, hist.end AS end_time\nORDER BY neighbor_id, start_time\nLIMIT 500",
+      "C": "MATCH (c:City {id: $entityId})-[:HAS_PROCESS {attr:'ADJACENT_TO'}]->(adjHead:ProcessNode)\nMATCH (adjHead)-[:NEXT_STATE*0..]->(adjNode:ProcessNode)\nWHERE adjNode.start <= $neighborTime AND (adjNode.end IS NULL OR adjNode.end >= $neighborTime)\nMATCH (adjNode)-[:ADJACENT_TO]->(n:City)\nWITH DISTINCT n\nMATCH (n)-[:HAS_PROCESS {attr:'population'}]->(popHead:ProcessNode)\nMATCH (popHead)-[:NEXT_STATE*0..]->(hist:ProcessNode)\nWHERE hist.start >= $startTime AND hist.start <= $endTime\nRETURN n.id AS neighbor_id, hist.value AS population, hist.start AS start_time, hist.end AS end_time\nORDER BY neighbor_id, start_time\nLIMIT 500"
+    },
+    "params": {
+      "entityId": "AUTO_G5_TARGET",
+      "neighborTime": 20200101,
+      "startTime": 19900101,
+      "endTime": 20200101
+    }
+  }
+}

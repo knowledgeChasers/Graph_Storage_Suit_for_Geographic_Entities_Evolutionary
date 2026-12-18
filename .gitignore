@@ -1,0 +1,32 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.mpl_cache/
+
+# IDE, operating-system, and local QA artifacts
+.idea/
+.agents/
+.claude/
+.DS_Store
+._*
+.qa_*/
+.figure_audit/
+tmp_pdf_review/
+
+# Local manuscript/postgis working files
+*.docx
+*.pdf~
+revision_evidence/
+case_study/figures/
+scripts/figures/
+
+# Machine-local configuration
+config/experiment_config.local.json
+
+# MapPLUTO annual source archives are too large for GitHub. The processed
+# benchmark facts and adjacency files elsewhere in case_study/cadastral/data
+# remain versioned.
+case_study/cadastral/data/MapPLUTO_Data/*
+!case_study/cadastral/data/MapPLUTO_Data/README.md

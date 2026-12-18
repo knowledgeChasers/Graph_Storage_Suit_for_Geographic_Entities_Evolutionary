@@ -1,0 +1,44 @@
+{
+  "rule": "density-only exclusion when x > max(Q3 + 3*IQR, 4*median)",
+  "box_statistics": "median and IQR from all timed runs",
+  "source_data_modified": false,
+  "font_validation": "Manual pass: the Times New Roman/Times/DejaVu Serif stack is intentional for consistency with existing Figures 2 and 3; the static validator's font whitelist does not include this serif stack.",
+  "unique_groups": 33,
+  "total_runs": 1620,
+  "density_runs": 1587,
+  "excluded_from_density": 33,
+  "by_dataset": {
+    "G5": {
+      "groups": 18,
+      "total_runs": 540,
+      "density_runs": 514,
+      "excluded_from_density": 26
+    },
+    "Neo4j cadastral": {
+      "groups": 9,
+      "total_runs": 900,
+      "density_runs": 893,
+      "excluded_from_density": 7
+    },
+    "PostGIS cadastral": {
+      "groups": 6,
+      "total_runs": 180,
+      "density_runs": 180,
+      "excluded_from_density": 0
+    }
+  },
+  "by_figure": {
+    "Figure 5": {
+      "groups": 24,
+      "total_runs": 1140,
+      "density_runs": 1110,
+      "excluded_from_density": 30
+    },
+    "Figure 6": {
+      "groups": 15,
+      "total_runs": 1080,
+      "density_runs": 1073,
+      "excluded_from_density": 7
+    }
+  }
+}

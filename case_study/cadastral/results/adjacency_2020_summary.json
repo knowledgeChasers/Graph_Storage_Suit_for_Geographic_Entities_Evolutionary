@@ -1,0 +1,63 @@
+{
+  "base_facts": "case_study/cadastral/data/final_manhattan_facts.csv",
+  "output_facts": "case_study/cadastral/data/final_manhattan_facts_with_adjacency_2020.csv",
+  "adjacency_csv": "case_study/cadastral/data/adjacency_2020_edges.csv",
+  "shapefile": "case_study/cadastral/data/MapPLUTO_Data/2020/MapPLUTO.shp",
+  "snapshot_year": 2020,
+  "end_value": 9999,
+  "method": "pure_shp_boundary_touch",
+  "directionality": "bidirectional facts appended from canonical undirected parcel boundary-touch pairs",
+  "n_2020_manhattan_parcels": 42327,
+  "n_undirected_adjacency_pairs": 76929,
+  "n_directed_adjacency_facts_appended": 153858,
+  "base_fact_entities": 44133,
+  "validation": {
+    "self_loops": 0,
+    "duplicate_undirected_pairs": 0,
+    "pairs_with_endpoint_missing_from_2020": 0,
+    "pairs_with_endpoint_missing_from_base_facts": 0,
+    "valid": true
+  },
+  "top_degree_parcels": [
+    {
+      "bbl": "1000160003",
+      "degree": 44
+    },
+    {
+      "bbl": "1004440049",
+      "degree": 22
+    },
+    {
+      "bbl": "1011710001",
+      "degree": 22
+    },
+    {
+      "bbl": "1012260045",
+      "degree": 21
+    },
+    {
+      "bbl": "1013730001",
+      "degree": 21
+    },
+    {
+      "bbl": "1004580030",
+      "degree": 20
+    },
+    {
+      "bbl": "1009140036",
+      "degree": 19
+    },
+    {
+      "bbl": "1019380050",
+      "degree": 19
+    },
+    {
+      "bbl": "1012190047",
+      "degree": 18
+    },
+    {
+      "bbl": "1021700016",
+      "degree": 18
+    }
+  ]
+}

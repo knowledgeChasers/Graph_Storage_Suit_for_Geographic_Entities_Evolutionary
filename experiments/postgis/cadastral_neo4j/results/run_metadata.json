@@ -1,0 +1,33 @@
+{
+  "input": "case_study/cadastral/data/final_manhattan_facts_with_adjacency_2020.csv",
+  "query_template": "experiments/revision/cadastral_neo4j/queries.json",
+  "resolved_queries": "experiments/revision/cadastral_neo4j/resolved_queries.json",
+  "adjacency_summary": "case_study/cadastral/results/adjacency_2020_summary.json",
+  "target_bbl": "1000160003",
+  "inferred_filters": {
+    "landuse": "4",
+    "min_assess": 3284099,
+    "neighbor_count": 44,
+    "neighbor_landuse_values": [
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9"
+    ],
+    "neighbor_assess_min": 3284100.0,
+    "neighbor_assess_median": 44415010.0,
+    "neighbor_assess_max": 364129650.0
+  },
+  "models": [
+    "A",
+    "B",
+    "C"
+  ],
+  "neo4j": {
+    "uri": "bolt://localhost:7687",
+    "database": "revision-db",
+    "isolated_store_path_configured": true
+  }
+}

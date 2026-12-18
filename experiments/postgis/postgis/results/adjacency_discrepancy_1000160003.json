@@ -1,0 +1,18 @@
+{
+  "target_bbl": "1000160003",
+  "pure_neighbor_count": 44,
+  "postgis_st_touches_neighbor_count": 43,
+  "pure_minus_postgis": [
+    "1000167520"
+  ],
+  "postgis_minus_pure": [],
+  "diagnostic_pair": "1000160003-1000167520",
+  "postgis_relation_for_missing_pair": {
+    "st_relate": "212111212",
+    "st_touches": false,
+    "st_intersects": true,
+    "st_distance": 0.0,
+    "boundary_intersection_length": 543.1836558420921,
+    "interpretation": "PostGIS treats this pair as intersecting/overlapping rather than pure ST_Touches, while the dependency-free segment test classified the shared boundary as adjacency."
+  }
+}

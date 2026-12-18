@@ -1,0 +1,1778 @@
+{
+  "generated_at": "2026-06-09T21:56:39",
+  "adjacency_2020": {
+    "n_2020_manhattan_parcels": 42327,
+    "n_undirected_adjacency_pairs": 76929,
+    "n_directed_adjacency_facts_appended": 153858,
+    "validation": {
+      "self_loops": 0,
+      "duplicate_undirected_pairs": 0,
+      "pairs_with_endpoint_missing_from_2020": 0,
+      "pairs_with_endpoint_missing_from_base_facts": 0,
+      "valid": true
+    },
+    "method": "pure_shp_boundary_touch"
+  },
+  "postgis_load": {
+    "histories": 44133,
+    "ama_csv": "experiments/revision/postgis/data/cad_ama.csv",
+    "svm_csv": "experiments/revision/postgis/data/cad_svm.csv",
+    "n_ama_rows": 44133,
+    "n_svm_rows": 441330,
+    "n_geom_rows": 42327,
+    "raw_geom_rows": 857211,
+    "prepare_sql": "experiments/revision/postgis/sql/prepare_postgis.sql",
+    "load_elapsed_s": 19.759730800054967
+  },
+  "postgis_adjacency_discrepancy": {
+    "target_bbl": "1000160003",
+    "pure_neighbor_count": 44,
+    "postgis_st_touches_neighbor_count": 43,
+    "pure_minus_postgis": [
+      "1000167520"
+    ],
+    "postgis_minus_pure": [],
+    "diagnostic_pair": "1000160003-1000167520",
+    "postgis_relation_for_missing_pair": {
+      "st_relate": "212111212",
+      "st_touches": false,
+      "st_intersects": true,
+      "st_distance": 0.0,
+      "boundary_intersection_length": 543.1836558420921,
+      "interpretation": "PostGIS treats this pair as intersecting/overlapping rather than pure ST_Touches, while the dependency-free segment test classified the shared boundary as adjacency."
+    }
+  },
+  "neo4j_profile_counts": {
+    "A": {
+      "Query3_SpatioTemporalJointQuery": {
+        "returned_count": 4,
+        "summary_count": 4,
+        "summary_count_semantics": "distinct result rows",
+        "distinct_record_count": 4,
+        "profile_elapsed_ms": 725.4428006708622,
+        "root_operator": "ProduceResults@revision-db",
+        "operator_count": 13,
+        "operator_type_counts": {
+          "CacheProperties@revision-db": 1,
+          "Expand(All)@revision-db": 1,
+          "Filter@revision-db": 3,
+          "Limit@revision-db": 1,
+          "NodeByLabelScan@revision-db": 1,
+          "ProduceResults@revision-db": 1,
+          "Projection@revision-db": 3,
+          "Unwind@revision-db": 2
+        },
+        "total_db_hits": 221853.0,
+        "top_db_hit_operators": [
+          {
+            "depth": 10,
+            "operator": "Unwind@revision-db",
+            "rows": 400881.0,
+            "db_hits": 88266.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "chunk1"
+            ]
+          },
+          {
+            "depth": 11,
+            "operator": "CacheProperties@revision-db",
+            "rows": 44133.0,
+            "db_hits": 88085.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p"
+            ]
+          },
+          {
+            "depth": 12,
+            "operator": "NodeByLabelScan@revision-db",
+            "rows": 44133.0,
+            "db_hits": 44134.0,
+            "page_cache_hits": 12171.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "p"
+            ]
+          },
+          {
+            "depth": 4,
+            "operator": "Expand(All)@revision-db",
+            "rows": 13.0,
+            "db_hits": 1329.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "hist1",
+              "hist2",
+              "chunk2",
+              "p",
+              "target",
+              "r",
+              "chunk1"
+            ]
+          },
+          {
+            "depth": 3,
+            "operator": "Filter@revision-db",
+            "rows": 4.0,
+            "db_hits": 25.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "hist1",
+              "hist2",
+              "chunk2",
+              "p",
+              "target",
+              "r",
+              "chunk1"
+            ]
+          }
+        ],
+        "top_row_operators": [
+          {
+            "depth": 9,
+            "operator": "Projection@revision-db",
+            "rows": 400881.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "chunk1",
+              "hist1"
+            ]
+          },
+          {
+            "depth": 10,
+            "operator": "Unwind@revision-db",
+            "rows": 400881.0,
+            "db_hits": 88266.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "chunk1"
+            ]
+          },
+          {
+            "depth": 11,
+            "operator": "CacheProperties@revision-db",
+            "rows": 44133.0,
+            "db_hits": 88085.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p"
+            ]
+          },
+          {
+            "depth": 12,
+            "operator": "NodeByLabelScan@revision-db",
+            "rows": 44133.0,
+            "db_hits": 44134.0,
+            "page_cache_hits": 12171.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "p"
+            ]
+          },
+          {
+            "depth": 6,
+            "operator": "Projection@revision-db",
+            "rows": 3106.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "hist1",
+              "hist2",
+              "chunk2",
+              "p",
+              "chunk1"
+            ]
+          }
+        ]
+      },
+      "Query4_AdjacencyAttributeFilter2020": {
+        "returned_count": 42,
+        "summary_count": 21,
+        "summary_count_semantics": "distinct adjacent parcels returned by Q4",
+        "distinct_record_count": 42,
+        "profile_elapsed_ms": 46.13200016319752,
+        "root_operator": "ProduceResults@revision-db",
+        "operator_count": 15,
+        "operator_type_counts": {
+          "CacheProperties@revision-db": 1,
+          "Expand(All)@revision-db": 1,
+          "Filter@revision-db": 3,
+          "NodeUniqueIndexSeek@revision-db": 1,
+          "ProduceResults@revision-db": 1,
+          "Projection@revision-db": 5,
+          "Top@revision-db": 1,
+          "Unwind@revision-db": 2
+        },
+        "total_db_hits": 439.0,
+        "top_db_hit_operators": [
+          {
+            "depth": 12,
+            "operator": "Filter@revision-db",
+            "rows": 44.0,
+            "db_hits": 132.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "r",
+              "n"
+            ]
+          },
+          {
+            "depth": 10,
+            "operator": "Unwind@revision-db",
+            "rows": 408.0,
+            "db_hits": 88.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "r",
+              "n",
+              "chunk1"
+            ]
+          },
+          {
+            "depth": 11,
+            "operator": "CacheProperties@revision-db",
+            "rows": 44.0,
+            "db_hits": 88.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "r",
+              "n"
+            ]
+          },
+          {
+            "depth": 1,
+            "operator": "Projection@revision-db",
+            "rows": 42.0,
+            "db_hits": 84.0,
+            "page_cache_hits": 0.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "n",
+              "hist1",
+              "hist2",
+              "chunk2",
+              "p",
+              "`toFloat(assess_tot)`",
+              "chunk1",
+              "land_use",
+              "r",
+              "adjacent_bbl",
+              "assess_tot"
+            ]
+          },
+          {
+            "depth": 13,
+            "operator": "Expand(All)@revision-db",
+            "rows": 44.0,
+            "db_hits": 45.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "r",
+              "n"
+            ]
+          }
+        ],
+        "top_row_operators": [
+          {
+            "depth": 9,
+            "operator": "Projection@revision-db",
+            "rows": 408.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "n",
+              "hist1",
+              "p",
+              "r",
+              "chunk1"
+            ]
+          },
+          {
+            "depth": 10,
+            "operator": "Unwind@revision-db",
+            "rows": 408.0,
+            "db_hits": 88.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "r",
+              "n",
+              "chunk1"
+            ]
+          },
+          {
+            "depth": 6,
+            "operator": "Projection@revision-db",
+            "rows": 96.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "n",
+              "hist1",
+              "hist2",
+              "chunk2",
+              "p",
+              "r",
+              "chunk1"
+            ]
+          },
+          {
+            "depth": 7,
+            "operator": "Unwind@revision-db",
+            "rows": 96.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "n",
+              "hist1",
+              "chunk2",
+              "p",
+              "r",
+              "chunk1"
+            ]
+          },
+          {
+            "depth": 8,
+            "operator": "Filter@revision-db",
+            "rows": 88.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "n",
+              "hist1",
+              "p",
+              "r",
+              "chunk1"
+            ]
+          }
+        ]
+      },
+      "Query5_AdjacentParcelHistory2011_2020": {
+        "returned_count": 408,
+        "summary_count": 408,
+        "summary_count_semantics": "distinct adjacent parcel history rows returned by Q5",
+        "distinct_record_count": 408
+      }
+    },
+    "B": {
+      "Query3_SpatioTemporalJointQuery": {
+        "returned_count": 4,
+        "summary_count": 4,
+        "summary_count_semantics": "distinct result rows",
+        "distinct_record_count": 4,
+        "profile_elapsed_ms": 60.74999924749136,
+        "root_operator": "ProduceResults@revision-db",
+        "operator_count": 10,
+        "operator_type_counts": {
+          "DirectedRelationshipTypeScan@revision-db": 3,
+          "Distinct@revision-db": 1,
+          "Filter@revision-db": 1,
+          "Limit@revision-db": 1,
+          "ProduceResults@revision-db": 1,
+          "Projection@revision-db": 1,
+          "Union@revision-db": 2
+        },
+        "total_db_hits": 2679.0,
+        "top_db_hit_operators": [
+          {
+            "depth": 3,
+            "operator": "Filter@revision-db",
+            "rows": 4.0,
+            "db_hits": 1900.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          },
+          {
+            "depth": 6,
+            "operator": "DirectedRelationshipTypeScan@revision-db",
+            "rows": 639.0,
+            "db_hits": 640.0,
+            "page_cache_hits": 561.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          },
+          {
+            "depth": 7,
+            "operator": "DirectedRelationshipTypeScan@revision-db",
+            "rows": 90.0,
+            "db_hits": 91.0,
+            "page_cache_hits": 47.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          },
+          {
+            "depth": 7,
+            "operator": "DirectedRelationshipTypeScan@revision-db",
+            "rows": 27.0,
+            "db_hits": 28.0,
+            "page_cache_hits": 11.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          },
+          {
+            "depth": 1,
+            "operator": "Projection@revision-db",
+            "rows": 4.0,
+            "db_hits": 20.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "s",
+              "related_bbl",
+              "bbl",
+              "relation_type",
+              "target",
+              "r"
+            ]
+          }
+        ],
+        "top_row_operators": [
+          {
+            "depth": 4,
+            "operator": "Distinct@revision-db",
+            "rows": 756.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          },
+          {
+            "depth": 5,
+            "operator": "Union@revision-db",
+            "rows": 756.0,
+            "db_hits": 0.0,
+            "page_cache_hits": 1277.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          },
+          {
+            "depth": 6,
+            "operator": "DirectedRelationshipTypeScan@revision-db",
+            "rows": 639.0,
+            "db_hits": 640.0,
+            "page_cache_hits": 561.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          },
+          {
+            "depth": 6,
+            "operator": "Union@revision-db",
+            "rows": 117.0,
+            "db_hits": 0.0,
+            "page_cache_hits": 0.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          },
+          {
+            "depth": 7,
+            "operator": "DirectedRelationshipTypeScan@revision-db",
+            "rows": 90.0,
+            "db_hits": 91.0,
+            "page_cache_hits": 47.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "r",
+              "s",
+              "target"
+            ]
+          }
+        ]
+      },
+      "Query4_AdjacencyAttributeFilter2020": {
+        "returned_count": 21,
+        "summary_count": 21,
+        "summary_count_semantics": "distinct adjacent parcels returned by Q4",
+        "distinct_record_count": 21,
+        "profile_elapsed_ms": 56.499299593269825,
+        "root_operator": "ProduceResults@revision-db",
+        "operator_count": 11,
+        "operator_type_counts": {
+          "Expand(All)@revision-db": 1,
+          "Filter@revision-db": 2,
+          "NodeIndexSeek@revision-db": 1,
+          "ProduceResults@revision-db": 1,
+          "Projection@revision-db": 4,
+          "Top@revision-db": 2
+        },
+        "total_db_hits": 397.0,
+        "top_db_hit_operators": [
+          {
+            "depth": 5,
+            "operator": "Filter@revision-db",
+            "rows": 21.0,
+            "db_hits": 256.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "s",
+              "`s.start`",
+              "r",
+              "n"
+            ]
+          },
+          {
+            "depth": 6,
+            "operator": "Expand(All)@revision-db",
+            "rows": 44.0,
+            "db_hits": 45.0,
+            "page_cache_hits": 22.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "s",
+              "`s.start`",
+              "r",
+              "n"
+            ]
+          },
+          {
+            "depth": 1,
+            "operator": "Projection@revision-db",
+            "rows": 21.0,
+            "db_hits": 42.0,
+            "page_cache_hits": 36.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "s",
+              "`toFloat(assess_tot)`",
+              "`s.start`",
+              "n",
+              "land_use",
+              "r",
+              "adjacent_bbl",
+              "assess_tot"
+            ]
+          },
+          {
+            "depth": 9,
+            "operator": "Filter@revision-db",
+            "rows": 1.0,
+            "db_hits": 42.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "s"
+            ]
+          },
+          {
+            "depth": 10,
+            "operator": "NodeIndexSeek@revision-db",
+            "rows": 11.0,
+            "db_hits": 12.0,
+            "page_cache_hits": 5.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "s"
+            ]
+          }
+        ],
+        "top_row_operators": [
+          {
+            "depth": 6,
+            "operator": "Expand(All)@revision-db",
+            "rows": 44.0,
+            "db_hits": 45.0,
+            "page_cache_hits": 22.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "s",
+              "`s.start`",
+              "r",
+              "n"
+            ]
+          },
+          {
+            "depth": 0,
+            "operator": "ProduceResults@revision-db",
+            "rows": 21.0,
+            "db_hits": 0.0,
+            "page_cache_hits": 0.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "s",
+              "`toFloat(assess_tot)`",
+              "`s.start`",
+              "n",
+              "land_use",
+              "r",
+              "adjacent_bbl",
+              "assess_tot"
+            ]
+          },
+          {
+            "depth": 1,
+            "operator": "Projection@revision-db",
+            "rows": 21.0,
+            "db_hits": 42.0,
+            "page_cache_hits": 36.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "s",
+              "`toFloat(assess_tot)`",
+              "`s.start`",
+              "n",
+              "land_use",
+              "r",
+              "adjacent_bbl",
+              "assess_tot"
+            ]
+          },
+          {
+            "depth": 2,
+            "operator": "Top@revision-db",
+            "rows": 21.0,
+            "db_hits": 0.0,
+            "page_cache_hits": 0.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "s",
+              "`toFloat(assess_tot)`",
+              "r",
+              "assess_tot",
+              "`s.start`",
+              "n"
+            ]
+          },
+          {
+            "depth": 3,
+            "operator": "Projection@revision-db",
+            "rows": 21.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "s",
+              "`toFloat(assess_tot)`",
+              "r",
+              "assess_tot",
+              "`s.start`",
+              "n"
+            ]
+          }
+        ]
+      },
+      "Query5_AdjacentParcelHistory2011_2020": {
+        "returned_count": 412,
+        "summary_count": 412,
+        "summary_count_semantics": "distinct adjacent parcel history rows returned by Q5",
+        "distinct_record_count": 412
+      }
+    },
+    "C": {
+      "Query3_SpatioTemporalJointQuery": {
+        "returned_count": 4,
+        "summary_count": 4,
+        "summary_count_semantics": "distinct result rows",
+        "distinct_record_count": 4,
+        "profile_elapsed_ms": 1050.1865996047854,
+        "root_operator": "ProduceResults@revision-db",
+        "operator_count": 29,
+        "operator_type_counts": {
+          "Apply@revision-db": 2,
+          "Argument@revision-db": 2,
+          "Expand(All)@revision-db": 4,
+          "Filter@revision-db": 9,
+          "Limit@revision-db": 1,
+          "NodeByLabelScan@revision-db": 1,
+          "ProduceResults@revision-db": 1,
+          "Projection@revision-db": 4,
+          "Top@revision-db": 2,
+          "VarLengthExpand(All)@revision-db": 3
+        },
+        "total_db_hits": 4406866.0,
+        "top_db_hit_operators": [
+          {
+            "depth": 17,
+            "operator": "Filter@revision-db",
+            "rows": 82226.0,
+            "db_hits": 1600482.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "head1",
+              "time_val",
+              "anon_1",
+              "node1"
+            ]
+          },
+          {
+            "depth": 15,
+            "operator": "Filter@revision-db",
+            "rows": 44133.0,
+            "db_hits": 924917.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "time_val",
+              "anon_0",
+              "head1"
+            ]
+          },
+          {
+            "depth": 16,
+            "operator": "Expand(All)@revision-db",
+            "rows": 836651.0,
+            "db_hits": 880784.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "time_val",
+              "anon_0",
+              "head1"
+            ]
+          },
+          {
+            "depth": 18,
+            "operator": "VarLengthExpand(All)@revision-db",
+            "rows": 400881.0,
+            "db_hits": 757629.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "head1",
+              "time_val",
+              "anon_1",
+              "node1"
+            ]
+          },
+          {
+            "depth": 13,
+            "operator": "Filter@revision-db",
+            "rows": 1499.0,
+            "db_hits": 85606.0,
+            "page_cache_hits": 22844.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "head1",
+              "p",
+              "time_val",
+              "node1",
+              "`node1.start`",
+              "anon_0",
+              "anon_1"
+            ]
+          }
+        ],
+        "top_row_operators": [
+          {
+            "depth": 16,
+            "operator": "Expand(All)@revision-db",
+            "rows": 836651.0,
+            "db_hits": 880784.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "time_val",
+              "anon_0",
+              "head1"
+            ]
+          },
+          {
+            "depth": 18,
+            "operator": "VarLengthExpand(All)@revision-db",
+            "rows": 400881.0,
+            "db_hits": 757629.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "head1",
+              "time_val",
+              "anon_1",
+              "node1"
+            ]
+          },
+          {
+            "depth": 16,
+            "operator": "Projection@revision-db",
+            "rows": 82226.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "head1",
+              "anon_1",
+              "time_val",
+              "node1",
+              "`node1.start`"
+            ]
+          },
+          {
+            "depth": 17,
+            "operator": "Filter@revision-db",
+            "rows": 82226.0,
+            "db_hits": 1600482.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "head1",
+              "time_val",
+              "anon_1",
+              "node1"
+            ]
+          },
+          {
+            "depth": 15,
+            "operator": "Filter@revision-db",
+            "rows": 44133.0,
+            "db_hits": 924917.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "p",
+              "time_val",
+              "anon_0",
+              "head1"
+            ]
+          }
+        ]
+      },
+      "Query4_AdjacencyAttributeFilter2020": {
+        "returned_count": 21,
+        "summary_count": 21,
+        "summary_count_semantics": "distinct adjacent parcels returned by Q4",
+        "distinct_record_count": 21,
+        "profile_elapsed_ms": 111.63489986211061,
+        "root_operator": "ProduceResults@revision-db",
+        "operator_count": 31,
+        "operator_type_counts": {
+          "Apply@revision-db": 2,
+          "Argument@revision-db": 2,
+          "Distinct@revision-db": 1,
+          "Expand(All)@revision-db": 4,
+          "Filter@revision-db": 9,
+          "NodeUniqueIndexSeek@revision-db": 1,
+          "ProduceResults@revision-db": 1,
+          "Projection@revision-db": 5,
+          "Top@revision-db": 3,
+          "VarLengthExpand(All)@revision-db": 2,
+          "VarLengthExpand(Pruning,BFS,All)@revision-db": 1
+        },
+        "total_db_hits": 7174.0,
+        "top_db_hit_operators": [
+          {
+            "depth": 13,
+            "operator": "Filter@revision-db",
+            "rows": 88.0,
+            "db_hits": 1764.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "assessHead",
+              "time_val",
+              "anon_4",
+              "assessNode"
+            ]
+          },
+          {
+            "depth": 7,
+            "operator": "Filter@revision-db",
+            "rows": 44.0,
+            "db_hits": 924.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "assessNode",
+              "anon_3",
+              "anon_5",
+              "`assessNode.start`",
+              "time_val",
+              "n",
+              "assessHead",
+              "anon_4",
+              "landUseHead"
+            ]
+          },
+          {
+            "depth": 11,
+            "operator": "Filter@revision-db",
+            "rows": 44.0,
+            "db_hits": 924.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "n",
+              "time_val",
+              "anon_3",
+              "assessHead"
+            ]
+          },
+          {
+            "depth": 8,
+            "operator": "Expand(All)@revision-db",
+            "rows": 836.0,
+            "db_hits": 880.0,
+            "page_cache_hits": 98.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "assessNode",
+              "anon_3",
+              "anon_5",
+              "`assessNode.start`",
+              "time_val",
+              "n",
+              "assessHead",
+              "anon_4",
+              "landUseHead"
+            ]
+          },
+          {
+            "depth": 12,
+            "operator": "Expand(All)@revision-db",
+            "rows": 836.0,
+            "db_hits": 880.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "n",
+              "time_val",
+              "anon_3",
+              "assessHead"
+            ]
+          }
+        ],
+        "top_row_operators": [
+          {
+            "depth": 8,
+            "operator": "Expand(All)@revision-db",
+            "rows": 836.0,
+            "db_hits": 880.0,
+            "page_cache_hits": 98.0,
+            "page_cache_misses": 0.0,
+            "identifiers": [
+              "assessNode",
+              "anon_3",
+              "anon_5",
+              "`assessNode.start`",
+              "time_val",
+              "n",
+              "assessHead",
+              "anon_4",
+              "landUseHead"
+            ]
+          },
+          {
+            "depth": 12,
+            "operator": "Expand(All)@revision-db",
+            "rows": 836.0,
+            "db_hits": 880.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "n",
+              "time_val",
+              "anon_3",
+              "assessHead"
+            ]
+          },
+          {
+            "depth": 14,
+            "operator": "VarLengthExpand(All)@revision-db",
+            "rows": 408.0,
+            "db_hits": 772.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "assessHead",
+              "time_val",
+              "anon_4",
+              "assessNode"
+            ]
+          },
+          {
+            "depth": 12,
+            "operator": "Projection@revision-db",
+            "rows": 88.0,
+            "db_hits": 0.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "assessHead",
+              "assessNode",
+              "anon_4",
+              "`assessNode.start`",
+              "time_val"
+            ]
+          },
+          {
+            "depth": 13,
+            "operator": "Filter@revision-db",
+            "rows": 88.0,
+            "db_hits": 1764.0,
+            "page_cache_hits": null,
+            "page_cache_misses": null,
+            "identifiers": [
+              "assessHead",
+              "time_val",
+              "anon_4",
+              "assessNode"
+            ]
+          }
+        ]
+      },
+      "Query5_AdjacentParcelHistory2011_2020": {
+        "returned_count": 408,
+        "summary_count": 408,
+        "summary_count_semantics": "distinct adjacent parcel history rows returned by Q5",
+        "distinct_record_count": 408
+      }
+    }
+  },
+  "ama_property_bloat": {
+    "generated_at": "2026-06-09T21:56:06",
+    "cadastral_enhanced": {
+      "n_entities": 44133,
+      "attribute_fact_count": 1299191,
+      "relationship_fact_count": 154614,
+      "total_history_json_mb": 57.18687152862549,
+      "history_items_per_entity": {
+        "count": 44133,
+        "min": 15.0,
+        "p50": 29.0,
+        "p95": 37.0,
+        "p99": 45.0,
+        "max": 80.0,
+        "mean": 29.438084879795163
+      },
+      "history_items_per_entity_attribute": {
+        "count": 793971,
+        "min": 1.0,
+        "p50": 1.0,
+        "p95": 8.0,
+        "p99": 10.0,
+        "max": 10.0,
+        "mean": 1.636320470143116
+      },
+      "history_json_bytes_per_entity": {
+        "count": 44133,
+        "min": 630.0,
+        "p50": 1328.0,
+        "p95": 1699.0,
+        "p99": 2060.6800000000003,
+        "max": 3608.0,
+        "mean": 1358.7288650216392
+      },
+      "top_entity_attribute_by_items": [
+        {
+          "entity": "1000287501",
+          "attribute": "AssessTot",
+          "history_items": 10,
+          "json_bytes": 488
+        },
+        {
+          "entity": "1000110012",
+          "attribute": "AssessTot",
+          "history_items": 10,
+          "json_bytes": 480
+        },
+        {
+          "entity": "1000167513",
+          "attribute": "AssessTot",
+          "history_items": 10,
+          "json_bytes": 490
+        },
+        {
+          "entity": "1000100033",
+          "attribute": "AssessTot",
+          "history_items": 10,
+          "json_bytes": 490
+        },
+        {
+          "entity": "1000090029",
+          "attribute": "AssessTot",
+          "history_items": 10,
+          "json_bytes": 490
+        }
+      ],
+      "top_attributes_by_items": [
+        {
+          "attribute": "AssessTot",
+          "history_items": 400881,
+          "json_bytes": 19009255
+        },
+        {
+          "attribute": "OwnerName",
+          "history_items": 102707,
+          "json_bytes": 6256643
+        },
+        {
+          "attribute": "YearBuilt",
+          "history_items": 57367,
+          "json_bytes": 2569349
+        },
+        {
+          "attribute": "BldgClass",
+          "history_items": 55533,
+          "json_bytes": 2387919
+        },
+        {
+          "attribute": "ResArea",
+          "history_items": 54758,
+          "json_bytes": 2442021
+        },
+        {
+          "attribute": "BldgArea",
+          "history_items": 54522,
+          "json_bytes": 2471488
+        },
+        {
+          "attribute": "ComArea",
+          "history_items": 52886,
+          "json_bytes": 2321810
+        },
+        {
+          "attribute": "LandUse",
+          "history_items": 50512,
+          "json_bytes": 2124687
+        }
+      ]
+    },
+    "synthetic_g2_storage_trend": [
+      {
+        "config": "G2_Vol_Attr_5pct",
+        "v_attribute": 0.05,
+        "n_entities": 100000,
+        "n_dynamic_props": 5,
+        "n_facts": 1732537,
+        "store_mb_A": 121.21127223968506,
+        "store_mb_B": 499.25852489471436,
+        "store_mb_C": 455.07849884033203,
+        "B_over_A_store_ratio": 4.118911679331876,
+        "A_store_bytes_per_fact": 73.36018278397518
+      },
+      {
+        "config": "G2_Vol_Attr_20pct",
+        "v_attribute": 0.2,
+        "n_entities": 100000,
+        "n_dynamic_props": 5,
+        "n_facts": 4056175,
+        "store_mb_A": 243.30503368377686,
+        "store_mb_B": 1197.7121677398682,
+        "store_mb_C": 1137.2117137908936,
+        "B_over_A_store_ratio": 4.922677305955506,
+        "A_store_bytes_per_fact": 62.89763607339427
+      },
+      {
+        "config": "G2_Vol_Attr_40pct",
+        "v_attribute": 0.4,
+        "n_entities": 100000,
+        "n_dynamic_props": 5,
+        "n_facts": 7156979,
+        "store_mb_A": 412.2347230911255,
+        "store_mb_B": 1587.2721309661865,
+        "store_mb_C": 2061.6842555999756,
+        "B_over_A_store_ratio": 3.850408619303319,
+        "A_store_bytes_per_fact": 60.39691285946207
+      },
+      {
+        "config": "G2_Vol_Attr_60pct",
+        "v_attribute": 0.6,
+        "n_entities": 100000,
+        "n_dynamic_props": 5,
+        "n_facts": 10257996,
+        "store_mb_A": 497.57551670074463,
+        "store_mb_B": 1710.7572317123413,
+        "store_mb_C": 2980.842221260071,
+        "B_over_A_store_ratio": 3.438186113046308,
+        "A_store_bytes_per_fact": 50.86234631013699
+      },
+      {
+        "config": "G2_Vol_Attr_80pct",
+        "v_attribute": 0.8,
+        "n_entities": 100000,
+        "n_dynamic_props": 5,
+        "n_facts": 13356756,
+        "store_mb_A": 782.8816862106323,
+        "store_mb_B": 1708.980655670166,
+        "store_mb_C": 3900.3724851608276,
+        "B_over_A_store_ratio": 2.1829360499440384,
+        "A_store_bytes_per_fact": 61.4603536217926
+      },
+      {
+        "config": "G2_Vol_Attr_95pct",
+        "v_attribute": 0.95,
+        "n_entities": 100000,
+        "n_dynamic_props": 5,
+        "n_facts": 15680454,
+        "store_mb_A": 967.1869068145752,
+        "store_mb_B": 1707.5612926483154,
+        "store_mb_C": 4571.2941608428955,
+        "B_over_A_store_ratio": 1.7654925646917194,
+        "A_store_bytes_per_fact": 64.67727133410806
+      }
+    ]
+  },
+  "query_rows": [
+    {
+      "backend": "Neo4j",
+      "schema": "A",
+      "query": "Query3_SpatioTemporalJointQuery",
+      "median_ms": 534.1616868972778,
+      "p95_ms": 611.013650894165,
+      "min_ms": 468.22309494018555,
+      "max_ms": 631.5963268280029,
+      "result_count": 4,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "Neo4j",
+      "schema": "A",
+      "query": "Query4_AdjacencyAttributeFilter2020",
+      "median_ms": 5.506634712219238,
+      "p95_ms": 9.725809097290039,
+      "min_ms": 3.9985179901123047,
+      "max_ms": 117.19417572021484,
+      "result_count": 21,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "Neo4j",
+      "schema": "A",
+      "query": "Query5_AdjacentParcelHistory2011_2020",
+      "median_ms": 16.509294509887695,
+      "p95_ms": 20.521163940429688,
+      "min_ms": 12.502431869506836,
+      "max_ms": 63.07101249694824,
+      "result_count": 408,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "Neo4j",
+      "schema": "B",
+      "query": "Query3_SpatioTemporalJointQuery",
+      "median_ms": 2.9997825622558594,
+      "p95_ms": 10.004281997680664,
+      "min_ms": 1.5189647674560547,
+      "max_ms": 26.514291763305664,
+      "result_count": 4,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "Neo4j",
+      "schema": "B",
+      "query": "Query4_AdjacencyAttributeFilter2020",
+      "median_ms": 2.0062923431396484,
+      "p95_ms": 3.0982494354248047,
+      "min_ms": 1.5108585357666016,
+      "max_ms": 30.065298080444336,
+      "result_count": 21,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "Neo4j",
+      "schema": "B",
+      "query": "Query5_AdjacentParcelHistory2011_2020",
+      "median_ms": 15.00403881072998,
+      "p95_ms": 30.514240264892578,
+      "min_ms": 11.996984481811523,
+      "max_ms": 47.921180725097656,
+      "result_count": 412,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "Neo4j",
+      "schema": "C",
+      "query": "Query3_SpatioTemporalJointQuery",
+      "median_ms": 601.1888980865479,
+      "p95_ms": 727.3156642913818,
+      "min_ms": 518.5928344726562,
+      "max_ms": 844.759464263916,
+      "result_count": 4,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "Neo4j",
+      "schema": "C",
+      "query": "Query4_AdjacencyAttributeFilter2020",
+      "median_ms": 4.351615905761719,
+      "p95_ms": 7.000923156738281,
+      "min_ms": 2.994060516357422,
+      "max_ms": 77.04591751098633,
+      "result_count": 21,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "Neo4j",
+      "schema": "C",
+      "query": "Query5_AdjacentParcelHistory2011_2020",
+      "median_ms": 15.51210880279541,
+      "p95_ms": 31.512975692749023,
+      "min_ms": 12.511968612670898,
+      "max_ms": 65.04273414611816,
+      "result_count": 408,
+      "runs": 100,
+      "measurement": "client observed latency"
+    },
+    {
+      "backend": "PostGIS",
+      "schema": "AMA",
+      "query": "Q3_MultiConstraint",
+      "median_ms": 8.974499999999999,
+      "p95_ms": 23.983,
+      "min_ms": 4.465,
+      "max_ms": 26.692,
+      "result_count": 100,
+      "runs": 30,
+      "measurement": "EXPLAIN (ANALYZE, FORMAT JSON), server-side execution time"
+    },
+    {
+      "backend": "PostGIS",
+      "schema": "SVM",
+      "query": "Q3_MultiConstraint",
+      "median_ms": 0.9844999999999999,
+      "p95_ms": 3.013,
+      "min_ms": 0.925,
+      "max_ms": 3.084,
+      "result_count": 100,
+      "runs": 30,
+      "measurement": "EXPLAIN (ANALYZE, FORMAT JSON), server-side execution time"
+    },
+    {
+      "backend": "PostGIS",
+      "schema": "AMA",
+      "query": "Q4_SpatialAdjacencyAttribute",
+      "median_ms": 6.7835,
+      "p95_ms": 9.699,
+      "min_ms": 6.293,
+      "max_ms": 10.581,
+      "result_count": 20,
+      "runs": 30,
+      "measurement": "EXPLAIN (ANALYZE, FORMAT JSON), server-side execution time"
+    },
+    {
+      "backend": "PostGIS",
+      "schema": "SVM",
+      "query": "Q4_SpatialAdjacencyAttribute",
+      "median_ms": 7.221500000000001,
+      "p95_ms": 16.072,
+      "min_ms": 5.967,
+      "max_ms": 16.105,
+      "result_count": 20,
+      "runs": 30,
+      "measurement": "EXPLAIN (ANALYZE, FORMAT JSON), server-side execution time"
+    },
+    {
+      "backend": "PostGIS",
+      "schema": "AMA",
+      "query": "Q5_SpatialNeighborHistory",
+      "median_ms": 6.8545,
+      "p95_ms": 11.318,
+      "min_ms": 6.451,
+      "max_ms": 14.102,
+      "result_count": 399,
+      "runs": 30,
+      "measurement": "EXPLAIN (ANALYZE, FORMAT JSON), server-side execution time"
+    },
+    {
+      "backend": "PostGIS",
+      "schema": "SVM",
+      "query": "Q5_SpatialNeighborHistory",
+      "median_ms": 6.572,
+      "p95_ms": 13.115,
+      "min_ms": 6.249,
+      "max_ms": 15.983,
+      "result_count": 408,
+      "runs": 30,
+      "measurement": "EXPLAIN (ANALYZE, FORMAT JSON), server-side execution time"
+    }
+  ],
+  "synthetic_spatial_g5_rows": [
+    {
+      "config": "G5_SpatialTopology_degree2",
+      "topology": "degree2",
+      "n_entities": 10000,
+      "n_facts": 239596,
+      "n_directed_adjacency_facts": 19800,
+      "target_neighbor_count": 2,
+      "schema": "A",
+      "ingest_time_s": 4.1610011998564005,
+      "store_mb": 13.09375,
+      "n_nodes": 10000,
+      "n_edges": 19800,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 2,
+      "median_ms": 1.9426499493420124,
+      "p95_ms": 9.907099418342113,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree2",
+      "topology": "degree2",
+      "n_entities": 10000,
+      "n_facts": 239596,
+      "n_directed_adjacency_facts": 19800,
+      "target_neighbor_count": 2,
+      "schema": "A",
+      "ingest_time_s": 4.1610011998564005,
+      "store_mb": 13.09375,
+      "n_nodes": 10000,
+      "n_edges": 19800,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 22,
+      "median_ms": 2.936100121587515,
+      "p95_ms": 3.978700377047062,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree2",
+      "topology": "degree2",
+      "n_entities": 10000,
+      "n_facts": 239596,
+      "n_directed_adjacency_facts": 19800,
+      "target_neighbor_count": 2,
+      "schema": "B",
+      "ingest_time_s": 29.97788679972291,
+      "store_mb": 83.2890625,
+      "n_nodes": 167795,
+      "n_edges": 177595,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 2,
+      "median_ms": 2.1133502013981342,
+      "p95_ms": 8.788799867033958,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree2",
+      "topology": "degree2",
+      "n_entities": 10000,
+      "n_facts": 239596,
+      "n_directed_adjacency_facts": 19800,
+      "target_neighbor_count": 2,
+      "schema": "B",
+      "ingest_time_s": 29.97788679972291,
+      "store_mb": 83.2890625,
+      "n_nodes": 167795,
+      "n_edges": 177595,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 34,
+      "median_ms": 3.3658999018371105,
+      "p95_ms": 4.352000541985035,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree2",
+      "topology": "degree2",
+      "n_entities": 10000,
+      "n_facts": 239596,
+      "n_directed_adjacency_facts": 19800,
+      "target_neighbor_count": 2,
+      "schema": "C",
+      "ingest_time_s": 29.377011999487877,
+      "store_mb": 69.7265625,
+      "n_nodes": 229596,
+      "n_edges": 239396,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 2,
+      "median_ms": 3.1242999248206615,
+      "p95_ms": 10.8469994738698,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree2",
+      "topology": "degree2",
+      "n_entities": 10000,
+      "n_facts": 239596,
+      "n_directed_adjacency_facts": 19800,
+      "target_neighbor_count": 2,
+      "schema": "C",
+      "ingest_time_s": 29.377011999487877,
+      "store_mb": 69.7265625,
+      "n_nodes": 229596,
+      "n_edges": 239396,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 22,
+      "median_ms": 3.124849870800972,
+      "p95_ms": 3.700300119817257,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree4",
+      "topology": "degree4",
+      "n_entities": 10000,
+      "n_facts": 259396,
+      "n_directed_adjacency_facts": 39600,
+      "target_neighbor_count": 4,
+      "schema": "A",
+      "ingest_time_s": 4.964609100483358,
+      "store_mb": 14.3203125,
+      "n_nodes": 10000,
+      "n_edges": 39600,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 2,
+      "median_ms": 3.076850436627865,
+      "p95_ms": 18.632099963724613,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree4",
+      "topology": "degree4",
+      "n_entities": 10000,
+      "n_facts": 259396,
+      "n_directed_adjacency_facts": 39600,
+      "target_neighbor_count": 4,
+      "schema": "A",
+      "ingest_time_s": 4.964609100483358,
+      "store_mb": 14.3203125,
+      "n_nodes": 10000,
+      "n_edges": 39600,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 43,
+      "median_ms": 3.5839504562318325,
+      "p95_ms": 4.370899870991707,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree4",
+      "topology": "degree4",
+      "n_entities": 10000,
+      "n_facts": 259396,
+      "n_directed_adjacency_facts": 39600,
+      "target_neighbor_count": 4,
+      "schema": "B",
+      "ingest_time_s": 31.436115900054574,
+      "store_mb": 83.28125,
+      "n_nodes": 167795,
+      "n_edges": 197395,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 2,
+      "median_ms": 1.6548000276088715,
+      "p95_ms": 11.650300584733486,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree4",
+      "topology": "degree4",
+      "n_entities": 10000,
+      "n_facts": 259396,
+      "n_directed_adjacency_facts": 39600,
+      "target_neighbor_count": 4,
+      "schema": "B",
+      "ingest_time_s": 31.436115900054574,
+      "store_mb": 83.28125,
+      "n_nodes": 167795,
+      "n_edges": 197395,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 68,
+      "median_ms": 4.037849605083466,
+      "p95_ms": 6.515299901366234,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree4",
+      "topology": "degree4",
+      "n_entities": 10000,
+      "n_facts": 259396,
+      "n_directed_adjacency_facts": 39600,
+      "target_neighbor_count": 4,
+      "schema": "C",
+      "ingest_time_s": 32.83691740036011,
+      "store_mb": 76.6015625,
+      "n_nodes": 249396,
+      "n_edges": 278996,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 2,
+      "median_ms": 2.005400136113167,
+      "p95_ms": 13.618100434541702,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree4",
+      "topology": "degree4",
+      "n_entities": 10000,
+      "n_facts": 259396,
+      "n_directed_adjacency_facts": 39600,
+      "target_neighbor_count": 4,
+      "schema": "C",
+      "ingest_time_s": 32.83691740036011,
+      "store_mb": 76.6015625,
+      "n_nodes": 249396,
+      "n_edges": 278996,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 43,
+      "median_ms": 2.9210997745394707,
+      "p95_ms": 3.8342997431755066,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree8",
+      "topology": "degree8",
+      "n_entities": 10000,
+      "n_facts": 298600,
+      "n_directed_adjacency_facts": 78804,
+      "target_neighbor_count": 8,
+      "schema": "A",
+      "ingest_time_s": 6.839498000219464,
+      "store_mb": 15.5625,
+      "n_nodes": 10000,
+      "n_edges": 78804,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 5,
+      "median_ms": 3.6508003249764442,
+      "p95_ms": 17.56029948592186,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree8",
+      "topology": "degree8",
+      "n_entities": 10000,
+      "n_facts": 298600,
+      "n_directed_adjacency_facts": 78804,
+      "target_neighbor_count": 8,
+      "schema": "A",
+      "ingest_time_s": 6.839498000219464,
+      "store_mb": 15.5625,
+      "n_nodes": 10000,
+      "n_edges": 78804,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 79,
+      "median_ms": 4.748499486595392,
+      "p95_ms": 5.837399512529373,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree8",
+      "topology": "degree8",
+      "n_entities": 10000,
+      "n_facts": 298600,
+      "n_directed_adjacency_facts": 78804,
+      "target_neighbor_count": 8,
+      "schema": "B",
+      "ingest_time_s": 34.31995099969208,
+      "store_mb": 84.5,
+      "n_nodes": 167795,
+      "n_edges": 236599,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 5,
+      "median_ms": 1.3737496919929981,
+      "p95_ms": 15.519499778747559,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree8",
+      "topology": "degree8",
+      "n_entities": 10000,
+      "n_facts": 298600,
+      "n_directed_adjacency_facts": 78804,
+      "target_neighbor_count": 8,
+      "schema": "B",
+      "ingest_time_s": 34.31995099969208,
+      "store_mb": 84.5,
+      "n_nodes": 167795,
+      "n_edges": 236599,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 131,
+      "median_ms": 6.51444960385561,
+      "p95_ms": 11.653800494968891,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree8",
+      "topology": "degree8",
+      "n_entities": 10000,
+      "n_facts": 298600,
+      "n_directed_adjacency_facts": 78804,
+      "target_neighbor_count": 8,
+      "schema": "C",
+      "ingest_time_s": 39.82934409938753,
+      "store_mb": 90.1875,
+      "n_nodes": 288600,
+      "n_edges": 357404,
+      "query": "G5_Q1_AdjacencyAttributeFilter",
+      "result_count": 5,
+      "median_ms": 2.6676501147449017,
+      "p95_ms": 12.458800338208675,
+      "runs": 30
+    },
+    {
+      "config": "G5_SpatialTopology_degree8",
+      "topology": "degree8",
+      "n_entities": 10000,
+      "n_facts": 298600,
+      "n_directed_adjacency_facts": 78804,
+      "target_neighbor_count": 8,
+      "schema": "C",
+      "ingest_time_s": 39.82934409938753,
+      "store_mb": 90.1875,
+      "n_nodes": 288600,
+      "n_edges": 357404,
+      "query": "G5_Q2_AdjacentHistory",
+      "result_count": 79,
+      "median_ms": 4.667399916797876,
+      "p95_ms": 6.044900044798851,
+      "runs": 30
+    }
+  ],
+  "derived_effects": {
+    "neo4j_q3_A_over_B_median_ratio": 178.0668017803211,
+    "neo4j_q3_C_over_B_median_ratio": 200.41082498807822,
+    "postgis_q3_AMA_over_SVM_median_ratio": 9.115794819705433
+  }
+}

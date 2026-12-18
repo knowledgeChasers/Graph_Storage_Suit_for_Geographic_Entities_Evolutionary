@@ -1,0 +1,41 @@
+{
+  "shp2pgsql_command": [
+    "shp2pgsql",
+    "-c",
+    "-D",
+    "-I",
+    "-s",
+    "2263",
+    "-t",
+    "2D",
+    "-g",
+    "geom",
+    "-W",
+    "UTF-8",
+    "case_study/cadastral/data/MapPLUTO_Data/2020/MapPLUTO.shp",
+    "parcel_geom_raw_2020"
+  ],
+  "psql_command": [
+    "psql",
+    "-X",
+    "-v",
+    "ON_ERROR_STOP=1",
+    "-P",
+    "pager=off",
+    "-h",
+    "localhost",
+    "-p",
+    "5432",
+    "-U",
+    "<password>",
+    "-d",
+    "postgis",
+    "-q"
+  ],
+  "elapsed_s": 64.56201510038227,
+  "shp2pgsql_returncode": 0,
+  "psql_returncode": 0,
+  "shp2pgsql_stderr": "Field block is an FTDouble with width 10 and precision 0\r\nField zipcode is an FTDouble with width 10 and precision 0\r\nField lotarea is an FTDouble with width 10 and precision 0\r\nField bldgarea is an FTDouble with width 10 and precision 0\r\nField comarea is an FTDouble with width 10 and precision 0\r\nField resarea is an FTDouble with width 10 and precision 0\r\nField officearea is an FTDouble with width 10 and precision 0\r\nField retailarea is an FTDouble with width 10 and precision 0\r\nField garagearea is an FTDouble with width 10 and precision 0\r\nField strgearea is an FTDouble with width 10 and precision 0\r\nField factryarea is an FTDouble with width 10 and precision 0\r\nField otherarea is an FTDouble with width 10 and precision 0\r\nField numbldgs is an FTDouble with width 10 and precision 0\r\nField numfloors is an FTDouble with width 19 and precision 11\r\nField unitsres is an FTDouble with width 10 and precision 0\r\nField unitstotal is an FTDouble with width 10 and precision 0\r\nField lotfront is an FTDouble with width 19 and precision 11\r\nField lotdepth is an FTDouble with width 19 and precision 11\r\nField bldgfront is an FTDouble with width 19 and precision 11\r\nField bldgdepth is an FTDouble with width 19 and precision 11\r\nField assessland is an FTDouble with width 19 and precision 11\r\nField assesstot is an FTDouble with width 19 and precision 11\r\nField exempttot is an FTDouble with width 19 and precision 11\r\nField builtfar is an FTDouble with width 19 and precision 11\r\nField residfar is an FTDouble with width 19 and precision 11\r\nField commfar is an FTDouble with width 19 and precision 11\r\nField facilfar is an FTDouble with width 19 and precision 11\r\nField borocode is an FTDouble with width 10 and precision 0\r\nField bbl is an FTDouble with width 19 and precision 11\r\nField condono is an FTDouble with width 10 and precision 0\r\nField xcoord is an FTDouble with width 10 and precision 0\r\nField ycoord is an FTDouble with width 10 and precision 0\r\nField appbbl is an FTDouble with width 19 and precision 11\r\nField latitude is an FTDouble with width 19 and precision 11\r\nField longitude is an FTDouble with width 19 and precision 11\r\nField shape_leng is an FTDouble with width 19 and precision 11\r\nField shape_area is an FTDouble with width 19 and precision 11\r\nShapefile type: Polygon\r\nPostgis type: MULTIPOLYGON[2]\r\n",
+  "psql_stdout_tail": "                          addgeometrycolumn                           \r\n----------------------------------------------------------------------\r\n public.parcel_geom_raw_2020.geom SRID:2263 TYPE:MULTIPOLYGON DIMS:2 \r\n(1 row)\r\n\r\n",
+  "psql_stderr": ""
+}
